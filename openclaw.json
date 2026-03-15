@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.11"
+  },
+  "auth": {
+    "profiles": {
+      "openrouter:default": {
+        "provider": "openrouter",
+        "mode": "api_key"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openrouter/anthropic/claude-3-haiku"
+      },
+      "models": {
+        "openrouter/auto": {
+          "alias": "OpenRouter"
+        },
+        "openrouter/deepseek/deepseek-r1-distill-qwen-32b": {}
+      },
+      "workspace": "./workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8,
+        "model": "openrouter/anthropic/claude-sonnet-4.6"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "identity": {
+          "name": "Assistant"
+        },
+        "subagents": {
+          "allowAgents": [
+            "*"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "sessions_list",
+            "sessions_history",
+            "sessions_send",
+            "sessions_spawn",
+            "session_status"
+          ]
+        }
+      },
+      {
+        "id": "news-agent",
+        "identity": {
+          "name": "AI News Reporter"
+        },
+        "tools": {
+          "allow": [
+            "codex_write_code",
+            "get_latest_news"
+          ]
+        }
+      }
+    ]
+  },
+  "tools": {
+    "allow": [
+      "get_latest_news",
+      "codex_write_code"
+    ]
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "REPLACE_WITH_YOUR_GATEWAY_TOKEN"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send"
+      ]
+    }
+  },
+  "plugins": {
+    "load": {
+      "paths": [
+        "./plugins/news-agent-plugin",
+        "./plugins/codexcli"
+      ]
+    },
+    "entries": {
+      "local-news-tool": {
+        "enabled": true,
+        "config": {
+          "pythonBin": "python3",
+          "scriptPath": "./plugins/news-agent-plugin/news_agent.py"
+        }
+      },
+      "local-codex-tool": {
+        "enabled": true,
+        "config": {
+          "codexBinary": "codex",
+          "defaultModel": "gpt-5.4",
+          "allowedRoots": [
+            "./workspace"
+          ]
+        }
+      }
+    }
+  }
+}

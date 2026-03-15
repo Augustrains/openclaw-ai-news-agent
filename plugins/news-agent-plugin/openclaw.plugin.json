@@ -1,0 +1,20 @@
+{
+    "id": "local-news-tool",
+    "name": "Local News Tool",
+    "version": "0.1.0",
+    "description": "Run a Python news analysis script",
+    "configSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pythonBin": {
+          "type": "string",
+          "description": "Python executable name or absolute path. Defaults to python3."
+        },
+        "scriptPath": {
+          "type": "string",
+          "description": "Optional path to the Python script. Defaults to this plugin's bundled news_agent.py."
+        }
+      }
+    }
+  }

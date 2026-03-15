@@ -1,0 +1,15 @@
+{
+    "name": "local-news-tool",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "OpenClaw plugin that runs a Python news agent",
+    "openclaw": {
+        "extensions": [
+            "./index.js"
+        ]
+    },
+    "dependencies": {
+        "@sinclair/typebox": "^0.34.48"
+    }
+}

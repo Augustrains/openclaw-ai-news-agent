@@ -1,0 +1,24 @@
+{
+  "id": "local-codex-tool",
+  "name": "Local Codex Tool",
+  "description": "Use local Codex CLI as an OpenClaw agent tool",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "codexBinary": {
+        "type": "string",
+        "default": "codex"
+      },
+      "defaultModel": {
+        "type": "string",
+        "default": "gpt-5.4"
+      },
+      "allowedRoots": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": []
+      }
+    }
+  }
+}
